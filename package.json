@@ -1,0 +1,38 @@
+{
+  "name": "26-gy-book-bid",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "广元市利州中等专业学校图书及相关管理系统采购项目 (N5108012026000133)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "vue-tsc --noEmit",
+    "db:migrate": "wrangler d1 execute Allworld --remote --file=./schema.sql",
+    "db:seed": "wrangler d1 execute Allworld --remote --file=./schema.sql",
+    "deploy": "npm run build && wrangler deploy && node scripts/upload-r2.mjs 26-gy-book-bid",
+    "deploy:worker": "npm run build && wrangler deploy",
+    "upload:r2": "node scripts/upload-r2.mjs 26-gy-book-bid"
+  },
+  "dependencies": {
+    "echarts": "^5.5.1",
+    "pinia": "^2.2.6",
+    "vue": "^3.5.13",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241112.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vue-tsc": "^2.1.10",
+    "wrangler": "^3.91.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

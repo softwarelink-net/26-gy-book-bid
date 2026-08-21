@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --banner-h: 40px;
+  --library-navy: #1e3a8a;
+  --library-cyan: #0891b2;
+  --library-gold: #f59e0b;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  padding-top: var(--banner-h);
+  margin: 0;
+  font-family: 'Noto Sans SC', 'Source Han Sans SC', system-ui, sans-serif;
+  color: #0f172a;
+  background:
+    radial-gradient(1200px 600px at 0% -10%, rgba(14, 165, 233, 0.12), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(30, 58, 138, 0.1), transparent 50%),
+    #f1f5f9;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-library-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-library-800 disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50;
+  }
+  .panel {
+    @apply rounded-xl border border-slate-200/80 bg-white/90 shadow-sm backdrop-blur;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none ring-library-400 transition focus:ring-2;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium text-slate-500;
+  }
+}
